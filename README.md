@@ -21,7 +21,7 @@
   - `Logon failed - fakeuser` (Low severity)
   - `Explicit credentials used on this host - fakeuser` (Informational severity)
 - **MITRE ATT&CK Mapping:** `Brute Force` (T1110) and `Valid Accounts` (T1078)
-- **Triage Notes:** Verified the events originated locally from a controlled lab test targeting the non-existent `fakeuser` account. In a real SOC environment, I would pivot on the source IP/workstation name, check for any subsequent successful logon (`Event ID 4624`), and correlate with other failed attempts across the domain.
+- **Triage Notes:** Checked the logs and confirmed these failed logins came from my own lab test targeting a fake account (fakeuser). In a real SOC, my next steps would be to look up where the attempts came from (IP/computer name), check if any login succeeded right after (Event ID 4624), and see if the same thing is happening on other machines in the network.
 
 <img width="1911" height="915" alt="01threat-detected" src="https://github.com/user-attachments/assets/5105f845-70ec-49a8-bdcb-9c08ed61b924" />
 
