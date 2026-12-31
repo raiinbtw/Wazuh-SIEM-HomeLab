@@ -16,7 +16,13 @@
 
 <img width="1911" height="915" alt="01threat-detected" src="https://github.com/user-attachments/assets/5105f845-70ec-49a8-bdcb-9c08ed61b924" />
 
-
+## Line Breakdown
+* **Simulation of brute-force**: `1..4 | ForEach-Object { net use \\localhost\C$ "WrongPassword123" /user:fakeuser 2>$null }`
+  - `1..4` = 1,2,3,4 (list of numbers 1-4)
+  - `| ForEach-Object { ... }` = Pipes the list to run everything in the curly braces 4 times given by the 1-4 list.
+  - `net use \\localhost\C$` = Attempting to connect to the local Windows host's hidden administrative share `C$`. To add clarification on `C$` it exists by default in a Windows system and because it's a hidden folder we need to authenticate that we can access it, which is why it's perfect to simulate an attack on it.
+  - `"WrongPassword123" /user:fakeuser` = Login credentials that don't exist to simulate an attack of fake credentials.
+  - `2>$null` = Much like in C++ we get a `stderr` when something is wrong, using this command we can suppress it and keeps the console clean so Windows still records the security event log. 2 is equivalent to an error message while 1 would be a standard output, 2 > means that we are funneling the error message into a void/null meaning it will do/show nothing.
 
 # VirtualBox Specs
 - `Ubuntu 24.04 LTS`
@@ -31,10 +37,3 @@
 * **Access from VM to Host -** Had to switch from 'NAT' to 'Bridged Adapter' to access Wazuh on host (Windows 11 system) could open Wazuh UI.
 * **Password Locating -** Used '/etc/wazuh-indexer/export/credentials.env' to obtain password credential to access Wazuh on host machine.
 
-## Line Breakdown
-* **Simulation of brute-force**: `1..4 | ForEach-Object { net use \\localhost\C$ "WrongPassword123" /user:fakeuser 2>$null }`
-  - `1..4` = 1,2,3,4 (list of numbers 1-4)
-  - `| ForEach-Object { ... }` = Pipes the list to run everything in the curly braces 4 times given by the 1-4 list.
-  - `net use \\localhost\C$` = Attempting to connect to the local Windows host's hidden administrative share `C$`. To add clarification on `C$` it exists by default in a Windows system and because it's a hidden folder we need to authenticate that we can access it, which is why it's perfect to simulate an attack on it.
-  - `"WrongPassword123" /user:fakeuser` = Login credentials that don't exist to simulate an attack of fake credentials.
-  - `2>$null` = Much like in C++ we get a `stderr` when something is wrong, using this command we can suppress it and keeps the console clean so Windows still records the security event log. 2 is equivalent to an error message while 1 would be a standard output, 2 > means that we are funneling the error message into a void/null meaning it will do/show nothing.
