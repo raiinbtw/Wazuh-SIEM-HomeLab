@@ -1,5 +1,5 @@
 # Wazuh-SIEM-HomeLab
-- Deployed Wazuh 5.0.0 on Ubuntu 24.04 LTS over VirtualBox Bridged networking so the dashboard is reachable from the Windows 11 host.
+- Deployed Wazuh 5.0.0 on Ubuntu 24.04 LTS over VirtualBox bridged networking so the dashboard is reachable from the Windows 11 host.
 
 <img width="1915" height="948" alt="wazuh-homescreen" src="https://github.com/user-attachments/assets/a5ca663f-8ce8-4e57-b56e-56e4911e8979" />
 
