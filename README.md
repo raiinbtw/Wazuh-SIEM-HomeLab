@@ -3,10 +3,21 @@
 
 <img width="1915" height="948" alt="wazuh-homescreen" src="https://github.com/user-attachments/assets/a5ca663f-8ce8-4e57-b56e-56e4911e8979" />
 
-## Troubleshooting log
-* **Partial Install & missing dependency -** Used '-o' flag to overwrite incomplete download of Wazuh.
-* **Access from VM to Host -** Had to switch from 'NAT' to 'Bridged Adapter' to access Wazuh on host (Windows 11 system) could open Wazuh UI.
-* **Password Locating -** Used '/etc/wazuh-indexer/export/credentials.env' to obtain password credential to access Wazuh on host machine.
+## Simulated Events & Alert Triage
+
+### Test 1: Failed Logon / Brute-Force Simulation (Windows 11)
+* **Endpoint:** `MegaMind` (Windows 11 host agent)
+* **Simulation:** Ran `1..4 | ForEach-Object { net use \\localhost\C$ "WrongPassword123" /user:fakeuser 2>$null }` in PowerShell to trigger Windows authentication failures.
+* **Alerts Triggered:**
+  * `Logon failed - fakeuser` (Low severity)
+  * `Explicit credentials used on this host - fakeuser` (Informational severity)
+* **MITRE ATT&CK Mapping:** `Brute Force` (T1110) and `Valid Accounts` (T1078)
+* **Triage Notes:** Verified the events originated locally from a controlled lab test targeting the non-existent `fakeuser` account. In a real SOC environment, I would pivot on the source IP/workstation name, check for any subsequent successful logon (`Event ID 4624`), and correlate with other failed attempts across the domain.
+
+<img width="1911" height="915" alt="01threat-detected" src="https://github.com/user-attachments/assets/5105f845-70ec-49a8-bdcb-9c08ed61b924" />
+
+
+
 # VirtualBox Specs
 - Ubuntu 24.04 LTS
 - 8GB RAM
@@ -15,3 +26,10 @@
 - Network: Bridged Adapter
 <img width="1091" height="853" alt="vm-specs" src="https://github.com/user-attachments/assets/06ddacf4-9b1c-43ff-9415-09a60fb8b703" />
 
+## Troubleshooting log
+* **Partial Install & missing dependency -** Used '-o' flag to overwrite incomplete download of Wazuh.
+* **Access from VM to Host -** Had to switch from 'NAT' to 'Bridged Adapter' to access Wazuh on host (Windows 11 system) could open Wazuh UI.
+* **Password Locating -** Used '/etc/wazuh-indexer/export/credentials.env' to obtain password credential to access Wazuh on host machine.
+
+## Line Breakdown
+* **Simulation of brute-force - **'1..4 | ForEach-Object { net use \\localhost\C$ "WrongPassword123" /user:fakeuser 2>$null }' 1..4 = 1,2,3,4 (list of numbers 1-4), | ForEach-Object { ... } = Pipes the list to run everything in the curly braces 4 times given by the 1-4 list, net use \\localhost\C$ = attempting to connect to my computer's hidden admin share on localhost, "WrongPassword123" /user:fakeuser = login credentials that don't exist to simulate an attack of fake credentials, 2>$null = makes sure that PowerShell doesn't print red "Access is denied" while trying to generate logs for Windows Security.
