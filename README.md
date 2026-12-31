@@ -34,7 +34,7 @@
 ## Line Breakdown
 * **Simulation of brute-force**: `1..4 | ForEach-Object { net use \\localhost\C$ "WrongPassword123" /user:fakeuser 2>$null }`
   - `1..4` = 1,2,3,4 (list of numbers 1-4)
-  - `| ForEach-Object { ... }` = Pipes the list to run everything in the curly braces 4 times given by the 1-4 list
-  - `net use \\localhost\C$` = attempting to connect to my computer's hidden admin share on localhost
-  - `"WrongPassword123" /user:fakeuser` = login credentials that don't exist to simulate an attack of fake credentials
-  - `2>$null` = makes sure that PowerShell doesn't print red "Access is denied" while trying to generate logs for Windows Security.
+  - `| ForEach-Object { ... }` = Pipes the list to run everything in the curly braces 4 times given by the 1-4 list.
+  - `net use \\localhost\C$` = Attempting to connect to the local Windows host's hidden administrative share `C$`. To add clarification on `C$` it exists by default in a Windows system and because it's a hidden folder we need to authenticate that we can access it, which is why it's perfect to simulate an attack on it.
+  - `"WrongPassword123" /user:fakeuser` = Login credentials that don't exist to simulate an attack of fake credentials.
+  - `2>$null` = Much like in C++ we get a `stderr` when something is wrong, using this command we can suppress it and keeps the console clean so Windows still records the security event log.
