@@ -32,7 +32,7 @@
 * **Password Locating -** Used '/etc/wazuh-indexer/export/credentials.env' to obtain password credential to access Wazuh on host machine.
 
 ## Line Breakdown
-* **Simulation of brute-force -** `1..4 | ForEach-Object { net use \\localhost\C$ "WrongPassword123" /user:fakeuser 2>$null }`
+* **Simulation of brute-force**: `1..4 | ForEach-Object { net use \\localhost\C$ "WrongPassword123" /user:fakeuser 2>$null }`
   - `1..4` = 1,2,3,4 (list of numbers 1-4)
   - `| ForEach-Object { ... }` = Pipes the list to run everything in the curly braces 4 times given by the 1-4 list
   - `net use \\localhost\C$` = attempting to connect to my computer's hidden admin share on localhost
