@@ -1,5 +1,5 @@
 # Wazuh-SIEM-HomeLab
-## Overview 
+## 🎯 Overview 
 The main objective of this lab is to simulate what it is to be a SOC Analyst and gain hands-on experience with industry tools to familiarize myself for the workforce.
 
 - Deployed Wazuh 5.0.0 on Ubuntu 24.04 LTS over VirtualBox bridged networking so the dashboard is reachable from the Windows 11 host.
