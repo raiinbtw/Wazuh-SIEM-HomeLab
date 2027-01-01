@@ -33,7 +33,7 @@
   - `| ForEach-Object { ... }` = Pipes the list to run everything in the curly braces 4 times given by the 1-4 list.
   - `net use \\localhost\C$` = Attempting to connect to the local Windows host's hidden administrative share `C$`. To add clarification on `C$` it exists by default in a Windows system and because it's a hidden folder we need to authenticate that we can access it, which is why it's perfect to simulate an attack on it.
   - `"WrongPassword123" /user:fakeuser` = Login credentials that don't exist to simulate an attack of fake credentials.
-  - `2>$null` = Much like in C++ we get a `stderr` when something is wrong, using this command we can suppress it and keeps the console clean so Windows can still record the security event log. 2 is equivalent to an error message while 1 would be a standard output, 2 > means that we are funneling(redirecting) the error message into a void/null meaning it will do/show nothing.
+  - `2>$null` = Much like in C++ we get a `stderr` when something is wrong, using this command we can suppress it and keeps the console clean so Windows can still record the security event log. 2 is equivalent to an error message while 1 would be a standard output, `2 >` means that we are funneling(redirecting) the error message into a void/null meaning it will do/show nothing.
 
 </details>
 
